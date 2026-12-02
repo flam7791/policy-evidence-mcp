@@ -2,6 +2,11 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- `sharepoint.example.toml`, the commented example configuration the README and
+  `docs/sharepoint.md` point to, was missing; it is added, with a test that it loads.
+
 ## 0.5.1
 
 - The paraphrase set grows from 13 scored questions and one leak check to 40 and three

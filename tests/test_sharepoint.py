@@ -211,3 +211,14 @@ def test_secret_is_required(config, monkeypatch):
     monkeypatch.delenv("EVIDENCE_MCP_GRAPH_CLIENT_SECRET", raising=False)
     with pytest.raises(SyncError, match="EVIDENCE_MCP_GRAPH_CLIENT_SECRET"):
         GraphClient(config)
+
+
+def test_example_configuration_loads():
+    """The example the README and docs/sharepoint.md point to is a valid configuration."""
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[1] / "sharepoint.example.toml"
+    config = SharePointConfig.load(path)
+    assert config.unlabelled == "restricted"
+    assert set(config.labels.values()) == {"public", "internal", "restricted"}
+    assert ":/" in config.site

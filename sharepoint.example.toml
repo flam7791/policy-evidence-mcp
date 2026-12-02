@@ -1,0 +1,19 @@
+# Example configuration for `evidence-mcp sync-sharepoint` (see docs/sharepoint.md).
+# Copy to sharepoint.toml and replace every value. The client secret is never stored here:
+# set EVIDENCE_MCP_GRAPH_CLIENT_SECRET from a secret store.
+
+tenant_id = "your-entra-tenant-id"
+client_id = "your-app-registration-client-id"
+site = "contoso.sharepoint.com:/sites/policy"   # "<hostname>:/sites/<name>"
+library = "Documents"                           # document library name as shown in SharePoint
+folder = ""                                     # optional: sync one folder of the library only
+unlabelled = "restricted"                       # files without a known label fail closed
+max_file_mb = 50
+
+# Purview sensitivity label id -> classification (public, internal or restricted).
+# Label ids are listed in the Microsoft Purview portal, Information protection > Labels.
+# A file with several labels takes the most sensitive one.
+[labels]
+"id-of-the-public-label" = "public"
+"id-of-the-general-label" = "internal"
+"id-of-the-confidential-label" = "restricted"
