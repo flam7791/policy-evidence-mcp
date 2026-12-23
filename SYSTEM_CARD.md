@@ -28,19 +28,20 @@ above `EVIDENCE_MCP_RERANK_MAX_CLASSIFICATION` when that is set.
 ## How it can fail
 
 - A relevant passage is missed (keyword search is weak on paraphrases; hybrid search narrows the
-  gap but does not close it, see the evaluation in the README).
+  gap but does not close it, see [docs/evaluation.md](docs/evaluation.md)).
 - The reranking model grades a passage wrongly and pushes the answer below the top results; the
   grades only reorder what search found, and the evaluation with and without `--rerank` measures
   the net effect. A reply that is not a valid grade for every passage keeps the search order.
 - Indirect prompt injection in a document reaches the client as data; results are marked as data,
   a mitigation and not a guarantee. The client must still treat them as untrusted.
-- The HTTP transport has no authentication of its own.
+- Served on a network without authentication, anyone who can reach it can search up to its ceiling. The
+  server refuses to start that way unless `--allow-unauthenticated` is given.
 
 ## Evaluation
 
 Retrieval quality gate in CI (hit@3 at or above 0.8) and a leak count that must be zero, for
 keyword and hybrid modes, on direct and paraphrased questions. Results and their limits are in
-the README.
+[docs/evaluation.md](docs/evaluation.md).
 
 ## Human oversight
 
