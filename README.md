@@ -2,22 +2,19 @@
 
 [![CI](https://github.com/flam7791/policy-evidence-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/flam7791/policy-evidence-mcp/actions/workflows/ci.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
 
-An [MCP](https://modelcontextprotocol.io) server that gives AI assistants **governed, cited access
-to two kinds of evidence**:
+**Gives AI assistants official statistics and policy documents, with the source every time.**
 
-1. **Official statistics**, live from any SDMX 2.1 API (the OECD's public API by default):
-   find a dataset, understand its dimensions, fetch observations with a citable source URL.
-2. **Policy documents**, through a local retrieval (RAG) index with a **sensitivity ceiling**:
-   documents above the configured classification are never indexed or returned. Search is by
-   keywords (BM25), or **hybrid** (keywords plus meaning, from any embedding service).
+**The problem.** An assistant without sources guesses. An assistant connected to everything shows documents people are not cleared to see.
+
+![Search by keywords and meaning finds the right passage in the top three 90% of the time, with no leaks](docs/img/result.png)
+
+**The result.** One server offers both kinds of evidence through the open MCP standard. Documents above the allowed classification are never indexed. On 43 reworded questions the right passage was in the top three 90% of the time, and nothing restricted appeared.
 
 The server does retrieval and citation. The client model (Claude, Copilot, ChatGPT or any
 MCP-capable assistant) does the reasoning and writing. No language model runs inside the server;
 hybrid search only calls an embedding model, which can be local.
 
-> **Unofficial project.** Not affiliated with or endorsed by the OECD or any other data provider.
-> Data retrieved through an API remains subject to that provider's terms of use. The sample
-> document corpus describes a fictional organisation.
+> Unofficial project. Not affiliated with or endorsed by the OECD or any other data provider. The document collection is fictional.
 
 > **Part of a portfolio.** Implements patterns [P1][aief-p1] and [P2][aief-p2] (with [P7][aief-p7]
 > for reranking) of the [AI engineering framework][aief], at its *Build* stage. [All
